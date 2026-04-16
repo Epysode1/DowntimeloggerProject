@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global body */
+body {
+  @apply bg-gray-900 text-white font-sans;
+  margin: 0;
+}
+
+/* Headings */
+h1, h2, h3 {
+  @apply font-bold;
+}
+
+/* Form elements */
+input, select, textarea {
+  @apply rounded-md border-none outline-none p-2;
+  background-color: #1f2937; /* gray-800 */
+  color: #fff;
+}
+
+input:focus, select:focus, textarea:focus {
+  @apply ring-2 ring-blue-500;
+}
+
+/* Buttons */
+button {
+  @apply cursor-pointer transition-colors rounded px-4 py-2;
+}
+
+button:disabled {
+  @apply opacity-50 cursor-not-allowed;
+}
+
+button.bg-red-600:hover {
+  background-color: #dc2626; /* darker red */
+}
+
+button.bg-green-600:hover {
+  background-color: #16a34a; /* darker green */
+}
+
+/* Tables */
+table {
+  @apply w-full border-collapse;
+}
+
+th, td {
+  @apply p-2 text-left;
+}
+
+thead {
+  @apply bg-gray-700;
+}
+
+tbody tr:nth-child(even) {
+  @apply bg-gray-800;
+}
+
+/* Dashboard cards */
+.card {
+  @apply bg-gray-800 p-4 rounded-lg mb-4;
+}
+
+/* Chart container */
+.chart-container {
+  @apply mt-6;
+}
+
+/* Severity color coding */
+.severity-minor {
+  color: #22c55e; /* green */
+}
+.severity-major {
+  color: #facc15; /* yellow */
+}
+.severity-critical {
+  color: #ef4444; /* red */
+}

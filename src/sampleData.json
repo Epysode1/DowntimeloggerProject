@@ -1,0 +1,11 @@
+{
+  "equipment": [
+    { "id": 1, "name": "Haul Truck", "type": "Truck", "unit_number": 4 },
+    { "id": 2, "name": "Excavator", "type": "Excavator", "unit_number": 2 },
+    { "id": 3, "name": "Wheel Loader", "type": "Loader", "unit_number": 2 },
+    { "id": 4, "name": "Conveyor System", "type": "System" },
+    { "id": 5, "name": "Crusher", "type": "Crusher" },
+    { "id": 6, "name": "Drill Rig", "type": "Rig" }
+  ],
+  "downtimeLogs": []
+}
