@@ -43,60 +43,59 @@ const DowntimeForm: React.FC = () => {
       notes: form.notes,
     });
 
-    // Reset form except equipment & severity
-    setForm({
-      ...form,
-      start: "",
-      end: "",
-      cause: "",
-      notes: "",
-    });
+    setForm({ ...form, start: "", end: "", cause: "", notes: "" });
   };
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-gray-800 p-6 rounded-lg shadow-lg text-white max-w-md mx-auto"
+      className="bg-gray-900 p-6 rounded-lg shadow-lg text-white max-w-md mx-auto space-y-4"
     >
-      <h2 className="text-xl font-bold mb-4">Downtime Logging Form</h2>
+      <h2 className="text-2xl font-bold">Downtime Logging Form</h2>
 
       {/* Equipment */}
-      <label className="block mb-2">Equipment</label>
-      <select
-        name="equipmentId"
-        value={form.equipmentId}
-        onChange={handleChange}
-        className="w-full p-2 mb-4 rounded text-black"
-      >
-        {equipment.map((eq) => (
-          <option key={eq.id} value={eq.id}>
-            {eq.name}
-          </option>
-        ))}
-      </select>
+      <div>
+        <label className="block mb-1 font-medium">Equipment</label>
+        <select
+          name="equipmentId"
+          value={form.equipmentId}
+          onChange={handleChange}
+          className="w-full p-2 rounded text-black"
+        >
+          {equipment.map((eq) => (
+            <option key={eq.id} value={eq.id}>
+              {eq.name}
+            </option>
+          ))}
+        </select>
+      </div>
 
       {/* Start & End Time */}
-      <label className="block mb-2">Start Time</label>
-      <input
-        type="datetime-local"
-        name="start"
-        value={form.start}
-        onChange={handleChange}
-        className="w-full p-2 mb-4 rounded text-black"
-      />
+      <div>
+        <label className="block mb-1 font-medium">Start Time</label>
+        <input
+          type="datetime-local"
+          name="start"
+          value={form.start}
+          onChange={handleChange}
+          className="w-full p-2 rounded text-black"
+        />
+      </div>
 
-      <label className="block mb-2">End Time</label>
-      <input
-        type="datetime-local"
-        name="end"
-        value={form.end}
-        onChange={handleChange}
-        className="w-full p-2 mb-4 rounded text-black"
-      />
+      <div>
+        <label className="block mb-1 font-medium">End Time</label>
+        <input
+          type="datetime-local"
+          name="end"
+          value={form.end}
+          onChange={handleChange}
+          className="w-full p-2 rounded text-black"
+        />
+      </div>
 
-      {/* Duration (auto-calculated) */}
+      {/* Duration */}
       {form.start && form.end && (
-        <p className="mb-4 text-sm text-gray-300">
+        <p className="text-sm text-gray-300">
           Duration:{" "}
           {(
             (new Date(form.end).getTime() - new Date(form.start).getTime()) /
@@ -107,49 +106,55 @@ const DowntimeForm: React.FC = () => {
       )}
 
       {/* Cause */}
-      <label className="block mb-2">Cause</label>
-      <select
-        name="cause"
-        value={form.cause}
-        onChange={handleChange}
-        className="w-full p-2 mb-4 rounded text-black"
-      >
-        <option value="">Select Cause</option>
-        <option>Mechanical</option>
-        <option>Electrical</option>
-        <option>Operator error</option>
-        <option>Maintenance scheduled</option>
-        <option>Tire change</option>
-        <option>Fueling</option>
-        <option>Other</option>
-      </select>
+      <div>
+        <label className="block mb-1 font-medium">Cause</label>
+        <select
+          name="cause"
+          value={form.cause}
+          onChange={handleChange}
+          className="w-full p-2 rounded text-black"
+        >
+          <option value="">Select Cause</option>
+          <option>Mechanical</option>
+          <option>Electrical</option>
+          <option>Operator error</option>
+          <option>Maintenance scheduled</option>
+          <option>Tire change</option>
+          <option>Fueling</option>
+          <option>Other</option>
+        </select>
+      </div>
 
       {/* Severity */}
-      <label className="block mb-2">Severity</label>
-      <div className="flex gap-4 mb-4">
-        {["Minor", "Major", "Critical"].map((level) => (
-          <label key={level} className="flex items-center gap-2">
-            <input
-              type="radio"
-              name="severity"
-              value={level}
-              checked={form.severity === level}
-              onChange={handleChange}
-            />
-            {level}
-          </label>
-        ))}
+      <div>
+        <label className="block mb-1 font-medium">Severity</label>
+        <div className="space-y-2">
+          {["Minor", "Major", "Critical"].map((level) => (
+            <label key={level} className="flex items-center gap-2">
+              <input
+                type="radio"
+                name="severity"
+                value={level}
+                checked={form.severity === level}
+                onChange={handleChange}
+              />
+              {level}
+            </label>
+          ))}
+        </div>
       </div>
 
       {/* Notes */}
-      <label className="block mb-2">Notes</label>
-      <textarea
-        name="notes"
-        value={form.notes}
-        onChange={handleChange}
-        className="w-full p-2 mb-4 rounded text-black"
-        placeholder="Description / Notes..."
-      />
+      <div>
+        <label className="block mb-1 font-medium">Notes</label>
+        <textarea
+          name="notes"
+          value={form.notes}
+          onChange={handleChange}
+          className="w-full p-2 rounded text-black"
+          placeholder="Description / Notes..."
+        />
+      </div>
 
       {/* Submit */}
       <button
