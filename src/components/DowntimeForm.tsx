@@ -43,11 +43,21 @@ const DowntimeForm: React.FC = () => {
       notes: form.notes,
     });
 
-    setForm({ ...form, start: "", end: "", cause: "", notes: "" });
+    // Reset form except equipment & severity
+    setForm({
+      ...form,
+      start: "",
+      end: "",
+      cause: "",
+      notes: "",
+    });
   };
 
   return (
-    <form onSubmit={handleSubmit} className="bg-gray-800 p-6 rounded-lg">
+    <form
+      onSubmit={handleSubmit}
+      className="bg-gray-800 p-6 rounded-lg shadow-lg text-white max-w-md mx-auto"
+    >
       <h2 className="text-xl font-bold mb-4">Downtime Logging Form</h2>
 
       {/* Equipment */}
@@ -56,7 +66,7 @@ const DowntimeForm: React.FC = () => {
         name="equipmentId"
         value={form.equipmentId}
         onChange={handleChange}
-        className="w-full p-2 mb-4 rounded"
+        className="w-full p-2 mb-4 rounded text-black"
       >
         {equipment.map((eq) => (
           <option key={eq.id} value={eq.id}>
@@ -72,7 +82,7 @@ const DowntimeForm: React.FC = () => {
         name="start"
         value={form.start}
         onChange={handleChange}
-        className="w-full p-2 mb-4 rounded"
+        className="w-full p-2 mb-4 rounded text-black"
       />
 
       <label className="block mb-2">End Time</label>
@@ -81,7 +91,7 @@ const DowntimeForm: React.FC = () => {
         name="end"
         value={form.end}
         onChange={handleChange}
-        className="w-full p-2 mb-4 rounded"
+        className="w-full p-2 mb-4 rounded text-black"
       />
 
       {/* Duration (auto-calculated) */}
@@ -102,7 +112,7 @@ const DowntimeForm: React.FC = () => {
         name="cause"
         value={form.cause}
         onChange={handleChange}
-        className="w-full p-2 mb-4 rounded"
+        className="w-full p-2 mb-4 rounded text-black"
       >
         <option value="">Select Cause</option>
         <option>Mechanical</option>
@@ -137,14 +147,14 @@ const DowntimeForm: React.FC = () => {
         name="notes"
         value={form.notes}
         onChange={handleChange}
-        className="w-full p-2 mb-4 rounded"
+        className="w-full p-2 mb-4 rounded text-black"
         placeholder="Description / Notes..."
       />
 
       {/* Submit */}
       <button
         type="submit"
-        className="bg-red-600 hover:bg-red-700 px-4 py-2 rounded text-white"
+        className="w-full bg-red-600 hover:bg-red-700 px-4 py-2 rounded font-semibold"
       >
         SUBMIT
       </button>
