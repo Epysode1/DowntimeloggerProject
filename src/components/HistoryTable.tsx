@@ -64,15 +64,16 @@ const HistoryTable: React.FC = () => {
           className="p-2"
         >
           <option value="">All Causes</option>
-          <option>Mechanical</option>
-          <option>Electrical</option>
-          <option>Operator error</option>
-          <option>Maintenance scheduled</option>
-          <option>Tire change</option>
-          <option>Fueling</option>
-          <option>Other</option>
+          <option value="Mechanical">Mechanical</option>
+          <option value="Electrical">Electrical</option>
+          <option value="Operator error">Operator error</option>
+          <option value="Maintenance scheduled">Maintenance scheduled</option>
+          <option value="Tire change">Tire change</option>
+          <option value="Fueling">Fueling</option>
+          <option value="Other">Other</option>
         </select>
 
+        {/* Severity filter with background colors */}
         <select
           name="severity"
           value={filters.severity}
@@ -80,9 +81,15 @@ const HistoryTable: React.FC = () => {
           className="p-2"
         >
           <option value="">All Severity</option>
-          <option>Minor</option>
-          <option>Major</option>
-          <option>Critical</option>
+          <option value="Minor" className="bg-green-200 text-green-800">
+            Minor
+          </option>
+          <option value="Major" className="bg-orange-200 text-orange-800">
+            Major
+          </option>
+          <option value="Critical" className="bg-red-200 text-red-800">
+            Critical
+          </option>
         </select>
 
         <input
@@ -120,19 +127,34 @@ const HistoryTable: React.FC = () => {
               (a, b) =>
                 new Date(b.start).getTime() - new Date(a.start).getTime(),
             )
-            .map((log) => (
-              <tr key={log.id} className="border-b border-gray-700">
-                <td className="p-2">
-                  {equipment.find((eq) => eq.id === log.equipmentId)?.name}
-                </td>
-                <td className="p-2">{new Date(log.start).toLocaleString()}</td>
-                <td className="p-2">{new Date(log.end).toLocaleString()}</td>
-                <td className="p-2">{log.durationHours.toFixed(2)}</td>
-                <td className="p-2">{log.cause}</td>
-                <td className="p-2">{log.severity}</td>
-                <td className="p-2">{log.notes}</td>
-              </tr>
-            ))}
+            .map((log) => {
+              // Conditional severity styling
+              let severityClass = "";
+              if (log.severity === "Minor")
+                severityClass = "bg-green-200 text-green-900";
+              if (log.severity === "Major")
+                severityClass = "bg-orange-200 text-orange-900";
+              if (log.severity === "Critical")
+                severityClass = "bg-red-200 text-red-900";
+
+              return (
+                <tr key={log.id} className="border-b border-gray-700">
+                  <td className="p-2">
+                    {equipment.find((eq) => eq.id === log.equipmentId)?.name}
+                  </td>
+                  <td className="p-2">
+                    {new Date(log.start).toLocaleString()}
+                  </td>
+                  <td className="p-2">{new Date(log.end).toLocaleString()}</td>
+                  <td className="p-2">{log.durationHours.toFixed(2)}</td>
+                  <td className="p-2">{log.cause}</td>
+                  <td className={`p-2 font-bold ${severityClass}`}>
+                    {log.severity}
+                  </td>
+                  <td className="p-2">{log.notes}</td>
+                </tr>
+              );
+            })}
         </tbody>
       </table>
     </div>
