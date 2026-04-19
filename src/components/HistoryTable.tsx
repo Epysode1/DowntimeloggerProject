@@ -73,7 +73,7 @@ const HistoryTable: React.FC = () => {
           <option value="Other">Other</option>
         </select>
 
-        {/* Severity filter with background colors */}
+        {/* Severity filter */}
         <select
           name="severity"
           value={filters.severity}
@@ -81,15 +81,9 @@ const HistoryTable: React.FC = () => {
           className="p-2"
         >
           <option value="">All Severity</option>
-          <option value="Minor" className="bg-green-200 text-green-800">
-            Minor
-          </option>
-          <option value="Major" className="bg-orange-200 text-orange-800">
-            Major
-          </option>
-          <option value="Critical" className="bg-red-200 text-red-800">
-            Critical
-          </option>
+          <option value="Minor">Minor</option>
+          <option value="Major">Major</option>
+          <option value="Critical">Critical</option>
         </select>
 
         <input
@@ -137,6 +131,13 @@ const HistoryTable: React.FC = () => {
               if (log.severity === "Critical")
                 severityClass = "bg-red-200 text-red-900";
 
+              // Clean notes
+              const cleanNotes = log.notes
+                ? log.notes.includes("Auto-generated")
+                  ? "Test log"
+                  : log.notes.charAt(0).toUpperCase() + log.notes.slice(1)
+                : "-";
+
               return (
                 <tr key={log.id} className="border-b border-gray-700">
                   <td className="p-2">
@@ -146,12 +147,12 @@ const HistoryTable: React.FC = () => {
                     {new Date(log.start).toLocaleString()}
                   </td>
                   <td className="p-2">{new Date(log.end).toLocaleString()}</td>
-                  <td className="p-2">{log.durationHours.toFixed(2)}</td>
+                  <td className="p-2">{log.durationHours.toFixed(1)}</td>
                   <td className="p-2">{log.cause}</td>
                   <td className={`p-2 font-bold ${severityClass}`}>
                     {log.severity}
                   </td>
-                  <td className="p-2">{log.notes}</td>
+                  <td className="p-2">{cleanNotes}</td>
                 </tr>
               );
             })}

@@ -4,6 +4,7 @@ import {
   Bar,
   PieChart,
   Pie,
+  Cell,
   LineChart,
   Line,
   XAxis,
@@ -12,6 +13,7 @@ import {
   Legend,
   CartesianGrid,
   ResponsiveContainer,
+  ReferenceLine,
 } from "recharts";
 import DataContext from "../DataContext";
 
@@ -33,7 +35,7 @@ const Charts: React.FC = () => {
     const total = last30
       .filter((log) => log.equipmentId === eq.id)
       .reduce((sum, log) => sum + log.durationHours, 0);
-    return { name: eq.name, hours: total };
+    return { name: eq.name, hours: Number(total.toFixed(1)) };
   });
 
   // Pie chart: downtime by cause
@@ -43,7 +45,7 @@ const Charts: React.FC = () => {
   });
   const downtimeByCause = Object.entries(causeMap).map(([cause, hours]) => ({
     name: cause,
-    value: hours,
+    value: Number(hours.toFixed(1)),
   }));
 
   // Line chart: downtime trend (daily)
@@ -54,18 +56,21 @@ const Charts: React.FC = () => {
   });
   const downtimeTrend = Object.entries(trendMap).map(([day, hours]) => ({
     day,
-    hours,
+    hours: Number(hours.toFixed(1)),
   }));
 
   // Availability chart: uptime %
   const availabilityData = equipment.map((eq) => {
-    const available = 24 * 30 * (eq.unit_number ?? 1);
+    const available = 12 * 30 * (eq.unit_number ?? 1); // 12-hour/day baseline
     const downtime = last30
       .filter((log) => log.equipmentId === eq.id)
       .reduce((sum, log) => sum + log.durationHours, 0);
     const uptimePercent = ((available - downtime) / available) * 100;
-    return { name: eq.name, uptime: uptimePercent };
+    return { name: eq.name, uptime: Number(uptimePercent.toFixed(1)) };
   });
+
+  // Color palette for pie chart slices
+  const colors = ["#00cc66", "#ff9933", "#ff4d4d", "#3399ff", "#9966cc"];
 
   return (
     <div className="bg-gray-800 p-6 rounded-lg mt-6">
@@ -95,9 +100,15 @@ const Charts: React.FC = () => {
             cx="50%"
             cy="50%"
             outerRadius={100}
-            fill="#ffcc00"
             label
-          />
+          >
+            {downtimeByCause.map((_entry, index) => (
+              <Cell
+                key={`cell-${index}`}
+                fill={colors[index % colors.length]}
+              />
+            ))}
+          </Pie>
           <Tooltip />
         </PieChart>
       </ResponsiveContainer>
@@ -111,7 +122,12 @@ const Charts: React.FC = () => {
           <YAxis />
           <Tooltip />
           <Legend />
-          <Line type="monotone" dataKey="hours" stroke="#00ffcc" />
+          <Line
+            type="monotone"
+            dataKey="hours"
+            stroke="#00ffcc"
+            dot={{ r: 4 }}
+          />
         </LineChart>
       </ResponsiveContainer>
 
@@ -124,6 +140,7 @@ const Charts: React.FC = () => {
           <YAxis type="category" dataKey="name" />
           <Tooltip />
           <Legend />
+          <ReferenceLine x={100} stroke="gray" strokeDasharray="3 3" />
           <Bar dataKey="uptime" fill="#00cc66" />
         </BarChart>
       </ResponsiveContainer>

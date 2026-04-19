@@ -1,4 +1,5 @@
 import React, { useContext } from "react";
+import { useNavigate } from "react-router-dom";
 import DataContext from "../DataContext";
 
 const Dashboard: React.FC = () => {
@@ -6,7 +7,7 @@ const Dashboard: React.FC = () => {
   if (!ctx) return null;
 
   const { equipment, downtimeLogs } = ctx;
-
+  const navigate = useNavigate();
   const now = new Date();
 
   // Filter logs for last 7 and 30 days
@@ -61,11 +62,11 @@ const Dashboard: React.FC = () => {
       </p>
       <p>
         Last 7 Days:{" "}
-        <span className="text-red-400">{total7.toFixed(2)} hrs</span>
+        <span className="text-red-400">{total7.toFixed(1)} hrs</span>
       </p>
       <p>
         Last 30 Days:{" "}
-        <span className="text-red-400">{total30.toFixed(2)} hrs</span>
+        <span className="text-red-400">{total30.toFixed(1)} hrs</span>
       </p>
 
       <p className="mt-4">
@@ -78,7 +79,7 @@ const Dashboard: React.FC = () => {
         {topEquipment.map(([eqId, hours], index) => (
           <li key={eqId}>
             #{index + 1} {equipment.find((eq) => eq.id === Number(eqId))?.name}:{" "}
-            {hours.toFixed(2)} hrs
+            {hours.toFixed(1)} hrs
           </li>
         ))}
       </ul>
@@ -87,6 +88,14 @@ const Dashboard: React.FC = () => {
         Most Common Cause:{" "}
         <span className="text-yellow-400">{mostCommonCause}</span>
       </p>
+
+      {/* Admin Report Button */}
+      <button
+        onClick={() => navigate("/admin-report")}
+        className="mt-6 px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700"
+      >
+        Admin Report
+      </button>
     </div>
   );
 };
